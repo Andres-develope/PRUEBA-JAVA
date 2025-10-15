@@ -1,0 +1,5 @@
+id,isbn,title,author,category,totalCopies,availableCopies,referencePrice,isActive,createdAt
+2,978-0132350884,Clean Code,Robert Martin,Programming,2,2,100.00,true,2025-10-14 23:47:09.0
+3,978-0596009205,Design Patterns,Eric Freeman,Programming,1,1,80.00,true,2025-10-14 23:47:09.0
+1,978-0134685991,Effective Java,Joshua Bloch,Programming,2,3,120.00,true,2025-10-14 23:47:09.0
+4,978-0134685444,Ganador ,Andres,terror,4,2,null,true,2025-10-14 18:53:19.0

@@ -1,0 +1,167 @@
+@startuml LibroNova - Diagrama de Casos de Uso
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrador" as Admin
+actor "Bibliotecario" as Librarian
+actor "Socio/Miembro" as Member
+
+rectangle "Sistema LibroNova" {
+    
+    ' ===== AUTENTICACIÓN =====
+    package "Autenticación" {
+        usecase "Iniciar Sesión" as UC_Login
+        usecase "Cerrar Sesión" as UC_Logout
+    }
+    
+    ' ===== GESTIÓN DE LIBROS =====
+    package "Gestión de Libros" {
+        usecase "Crear Libro" as UC_CreateBook
+        usecase "Actualizar Libro" as UC_UpdateBook
+        usecase "Eliminar Libro" as UC_DeleteBook
+        usecase "Buscar Libros" as UC_SearchBook
+        usecase "Listar Todos los Libros" as UC_ListBooks
+        usecase "Consultar Libro por ISBN" as UC_FindBookByISBN
+    }
+    
+    ' ===== GESTIÓN DE SOCIOS =====
+    package "Gestión de Socios" {
+        usecase "Registrar Socio" as UC_CreateMember
+        usecase "Actualizar Socio" as UC_UpdateMember
+        usecase "Desactivar Socio" as UC_DeactivateMember
+        usecase "Buscar Socios" as UC_SearchMember
+        usecase "Listar Todos los Socios" as UC_ListMembers
+        usecase "Consultar Socio por DNI" as UC_FindMemberByDNI
+    }
+    
+    ' ===== GESTIÓN DE PRÉSTAMOS =====
+    package "Gestión de Préstamos" {
+        usecase "Registrar Préstamo" as UC_CreateLoan
+        usecase "Registrar Devolución" as UC_ReturnLoan
+        usecase "Consultar Préstamos de Socio" as UC_FindLoansByMember
+        usecase "Listar Préstamos Vencidos" as UC_FindOverdueLoans
+        usecase "Calcular Multas" as UC_CalculateFine
+        usecase "Consultar Mis Préstamos" as UC_MyLoans
+    }
+    
+    ' ===== REPORTES =====
+    package "Reportes" {
+        usecase "Generar Reporte de Préstamos Vencidos" as UC_OverdueReport
+        usecase "Generar Reporte de Membresías" as UC_MembershipReport
+        usecase "Generar Reporte de Préstamos por Periodo" as UC_LoansByPeriodReport
+        usecase "Generar Reporte de Préstamos de Socio" as UC_MemberLoansReport
+    }
+    
+    ' ===== GESTIÓN DE USUARIOS (Solo Admin) =====
+    package "Gestión de Usuarios del Sistema" {
+        usecase "Crear Usuario del Sistema" as UC_CreateUser
+        usecase "Actualizar Usuario del Sistema" as UC_UpdateUser
+        usecase "Desactivar Usuario del Sistema" as UC_DeactivateUser
+        usecase "Asignar Roles" as UC_AssignRoles
+    }
+}
+
+' ===== RELACIONES ADMINISTRADOR =====
+
+' Gestión de Libros (ADMIN - FULL ACCESS)
+
+' Gestión de Socios (ADMIN - FULL ACCESS)
+
+' Gestión de Préstamos (ADMIN - FULL ACCESS)
+
+' Reportes (ADMIN - FULL ACCESS)
+
+' Gestión de Usuarios (SOLO ADMIN)
+
+' ===== RELACIONES BIBLIOTECARIO =====
+
+' Gestión de Libros (LIBRARIAN - NO DELETE)
+
+' Gestión de Socios (LIBRARIAN - NO DEACTIVATE)
+
+' Gestión de Préstamos (LIBRARIAN - FULL ACCESS)
+
+' Reportes (LIBRARIAN - FULL ACCESS)
+
+' ===== RELACIONES SOCIO/MIEMBRO =====
+
+' Gestión de Libros (MEMBER - READ ONLY)
+
+' Gestión de Préstamos (MEMBER - SOLO MIS PRESTAMOS)
+
+' ===== RELACIONES INCLUDE/EXTEND =====
+UC_CreateLoan ..> UC_CalculateFine : <<extend>>
+UC_ReturnLoan ..> UC_CalculateFine : <<include>>
+UC_FindOverdueLoans ..> UC_CalculateFine : <<include>>
+
+UC_CreateLoan ..> UC_FindBookByISBN : <<include>>
+UC_CreateLoan ..> UC_FindMemberByDNI : <<include>>
+
+UC_MemberLoansReport ..> UC_FindLoansByMember : <<include>>
+UC_OverdueReport ..> UC_FindOverdueLoans : <<include>>
+
+' ===== NOTAS =====
+note right of Admin
+  **Permisos del Administrador:**
+  - Acceso completo a todas las funcionalidades
+  - Puede eliminar libros
+  - Puede desactivar socios
+  - Gestiona usuarios del sistema
+  - Asigna roles y permisos
+end note
+
+note right of Librarian
+  **Permisos del Bibliotecario:**
+  - Gestión de libros (crear/actualizar, NO eliminar)
+  - Gestión de socios (crear/actualizar, NO desactivar)
+  - Gestión completa de préstamos
+  - Generación de todos los reportes
+  - NO puede gestionar usuarios del sistema
+end note
+
+note right of Member
+  **Permisos del Socio:**
+  - Solo puede consultar el catálogo de libros
+  - Puede ver sus propios préstamos activos
+  - NO puede gestionar préstamos
+  - NO puede generar reportes
+  - NO puede gestionar otros socios
+end note
+
+@enduml
+@startuml
+' Diagrama de Casos de Uso
+actor "Administrador" as Admin
+actor "Asistente"
+
+usecase "Iniciar sesión" as UC1
+usecase "Registrar usuario" as UC2
+usecase "Registrar miembro" as UC3
+usecase "Registrar libro" as UC4
+usecase "Consultar catálogo" as UC5
+usecase "Realizar préstamo" as UC6
+usecase "Devolver préstamo" as UC7
+usecase "Calcular multa" as UC8
+usecase "Exportar reportes" as UC9
+usecase "Generar reportes de préstamos vencidos" as UC10
+usecase "Consultar historial/logs" as UC11
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+
+Asistente --> UC1
+Asistente --> UC3
+Asistente --> UC5
+Asistente --> UC6
+Asistente --> UC7
+Asistente --> UC8
+enduml
