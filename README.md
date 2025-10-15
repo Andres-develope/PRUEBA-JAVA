@@ -123,6 +123,23 @@ This system centralizes and automates all processes under a unified, reliable, a
   db.password=g0tIFJEQsKHm5$34Pxu1
   diasPrestamo=7
   multaPorDia=1500
+  ```
 
+## 📷 Capturas y Diagramas
+
+### Diagrama 1
+![Diagrama 1](diagrams/images/fot4.png)
+
+### Diagrama 2
+![Diagrama 2](diagrams/images/fot5.png)
+
+### Pantalla 1
+![Pantalla 1](diagrams/images/pant1.png)
+
+### Pantalla 2
+![Pantalla 2](diagrams/images/pant2.png)
+
+### Pantalla 3
+![Pantalla 3](diagrams/images/pant3.png)
 
 **Developed by:** Andres Felipe Marin Patiño / Software Developer / Berneslee
