@@ -5,7 +5,7 @@ import java.sql.Timestamp;
 
 public class User {
     public enum Role {
-        ADMIN, ASSISTANT
+        ADMIN, ASSISTANT, lIBRARIAN
     }
 
     public enum Status {

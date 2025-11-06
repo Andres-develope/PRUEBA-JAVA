@@ -1,6 +1,7 @@
 package controller;
 
 import domain.Book;
+import domain.SessionContext;
 import errors.*;
 import service.BookService;
 
@@ -18,6 +19,11 @@ public class BookController {
     public HashMap<String, String> createBook(String isbn, String title, String author, String category, int totalCopies, int availableCopies) {
         HashMap<String, String> response = new HashMap<>();
         try {
+
+            SessionContext sessionContext = SessionContext.getInstance();
+            if (sessionContext.hasPermission("CREATE_BOOKS")){
+                throw new UnauthorizedException("Error de permiso al crear");
+            }
             if (isbn == null || isbn.trim().isEmpty()) {
                 throw new BadRequestException("ISBN no puede estar vacío");
             }
@@ -65,6 +71,12 @@ public class BookController {
     public HashMap<String, String> updateBook(Integer id, String isbn, String title, String author, String category, Integer totalCopies, Integer availableCopies) {
         HashMap<String, String> response = new HashMap<>();
         try {
+
+            SessionContext sessionContext = SessionContext.getInstance();
+            if (sessionContext.hasPermission("UPDATE_BOOKS")){
+                throw new UnauthorizedException("Error de permiso al actualizar");
+            }
+
             if (id == null || id <= 0) {
                 throw new BadRequestException("ID de libro inválido");
             }
@@ -109,6 +121,12 @@ public class BookController {
     public HashMap<String, String> deleteBook(Integer id) {
         HashMap<String, String> response = new HashMap<>();
         try {
+
+            SessionContext sessionContext = SessionContext.getInstance();
+            if (sessionContext.hasPermission("DELETE_BOOKS")){
+                throw new UnauthorizedException("Error de permiso al Eliminar");
+            }
+
             if (id == null || id <= 0) {
                 throw new BadRequestException("ID de libro inválido");
             }

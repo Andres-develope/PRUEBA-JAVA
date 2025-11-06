@@ -34,7 +34,7 @@ public class SessionContext {
     }
 
     public boolean isLibrarian() {
-        return currentUser != null && currentUser.getRole() == User.Role.ASSISTANT;
+        return currentUser != null && currentUser.getRole() == User.Role.lIBRARIAN;
     }
 
     public void logout() {
@@ -54,6 +54,20 @@ public class SessionContext {
             case "MANAGE_USERS":
                 return role == User.Role.ADMIN;
             case "MANAGE_BOOKS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT;
+            case "CREATE_BOOKS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT;
+            case "UPDATE_BOOKS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT;
+            case "DELETE_BOOKS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT;
+            case "VIEW_BOOKS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT || role == User.Role.lIBRARIAN;
+            case "MANAGE_LOANS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT || role == User.Role.lIBRARIAN;
+            case "VIEW_REPORTS":
+                return role == User.Role.ADMIN || role == User.Role.ASSISTANT;
+            case "MANAGE_MEMBERS":
                 return role == User.Role.ADMIN || role == User.Role.ASSISTANT;
             default:
                 return false;

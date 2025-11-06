@@ -76,16 +76,14 @@ public class MainMenu {
 
 	private void showLibrarianMenu(String userName, String userRole) {
 		String[] options = {
-			"Gestión de Libros",
+			"Gestion de Libros",
 			"Gestión de Préstamos",
-			"Gestión de Socios",
-			"Reportes",
 			"Cerrar Sesión",
 			"Salir del Sistema"
 		};
 		int choice = JOptionPane.showOptionDialog(
 			null,
-			"Bienvenido a LibroNova\nUsuario: " + userName + " (" + userRole + ")\n\nMenú de Bibliotecario",
+			"Bienvenido a LibroNova\nUsuario: " + userName + " (" + userRole + ")\n\nMenú de Cliente",
 			"LibroNova - Menú Principal",
 			JOptionPane.DEFAULT_OPTION,
 			JOptionPane.INFORMATION_MESSAGE,
@@ -93,13 +91,13 @@ public class MainMenu {
 			options,
 			options[0]
 		);
-		handleMenuChoice(choice, 6);
+		handleLibrarianMenuChoice(choice);
 	}
 
 	private void showMemberMenu(String userName, String userRole) {
 		String[] options = {
 			"Consultar Libros",
-			"Mis Préstamos",
+			"Gestion de Prestamos",
 			"Cerrar Sesión",
 			"Salir del Sistema"
 		};
@@ -163,6 +161,24 @@ public class MainMenu {
 		}
 	}
 
+    private void handleLibrarianMenuChoice(int choice) {
+        switch (choice) {
+            case 0:
+                bookView.ShowReadOnlyMenu();
+                break;
+            case 1:
+                loanView.showMenu();
+                break;
+            case 2:
+                authView.showLogout();
+                break;
+            case 3:
+            case JOptionPane.CLOSED_OPTION:
+                confirmExit();
+                break;
+        }
+    }
+
 	private void confirmExit() {
 		int confirm = JOptionPane.showConfirmDialog(
 			null,
@@ -181,5 +197,7 @@ public class MainMenu {
 			System.exit(0);
 		}
 	}
+
+
 }
 

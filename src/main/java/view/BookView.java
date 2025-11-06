@@ -75,4 +75,27 @@ public class BookView {
         HashMap<String, String> result = bookController.deleteBook(id);
         JOptionPane.showMessageDialog(null, result.get("message"));
     }
+
+    public void ShowReadOnlyMenu() {
+        String [] opcion= {"Listar libros", "Mostrar Libros", "Salir"};
+        while (true) {
+            int choice= JOptionPane.showOptionDialog(
+                    null,
+                    "Menu libros",
+                    "Libros",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.INFORMATION_MESSAGE,
+                    null,
+                    opcion,
+                    opcion[0]
+            );
+            switch (choice) {
+                case 0: listBooks(); break;
+                case 1: findBookById(); break;
+                case 2:
+                case JOptionPane.CLOSED_OPTION: return;
+            }
+        }
+
+    }
 }
